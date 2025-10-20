@@ -70,6 +70,20 @@ Checks per pixel of which layer the pixel-value is highest/lowest, and then subt
 
    Left: **Normal**. Right: **Difference**.
 
+
+.. index:: ! Difference (SAI)
+.. _bm_difference_sai:
+
+Difference (SAI)
+~~~~~~~~~~~~~~~~
+
+.. only:: non_english
+
+   .. hint:: This blending mode is called "Difference (SAI)" in English.
+
+Similar to :ref:`bm_difference`, but operating on premultiplied colors. Gives a more vibrant or blown-out look with partial opacity.
+
+
 .. index:: ! Equivalence
 .. _bm_equivalence:
 

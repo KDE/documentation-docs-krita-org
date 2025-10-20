@@ -50,6 +50,18 @@ This results in a darkened effect that takes the colors of the lower layer into 
 
    Left: **Normal**. Right: **Burn**.
 
+.. index:: ! Burn (SAI)
+.. _bm_burn_sai:
+
+Burn (SAI)
+~~~~~~~~~~
+
+.. only:: non_english
+
+   .. hint:: This blending mode is called "Burn (SAI)" in English.
+
+Similar to :ref:`bm_color_burn`, but operating on premultiplied colors. Gives a more vibrant or blown-out look with partial opacity.
+
 .. index:: ! Easy Burn
 .. _bm_easy_burn:
 
@@ -209,3 +221,15 @@ Basically, the blending mode only ends in shades of shades. This means that it's
    :align: center
 
    Left: **Normal**. Right: **Shade**.
+
+.. index:: ! Shade (SAI)
+.. _bm_shade_sai:
+
+Shade (SAI)
+~~~~~~~~~~~
+
+.. only:: non_english
+
+   .. hint:: This blending mode is called "Shade (SAI)" in English.
+
+Similar to :ref:`bm_linear_burn`, but operating on premultiplied colors. Gives a more vibrant or blown-out look with partial opacity.

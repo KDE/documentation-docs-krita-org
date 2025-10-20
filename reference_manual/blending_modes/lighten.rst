@@ -36,6 +36,18 @@ This results in a image with emphasized highlights, like Dodging would do in tra
 
    Left: **Normal**. Right: **Color Dodge**.
 
+.. index:: ! Dodge (SAI)
+.. _bm_dodge_sai:
+
+Dodge (SAI)
+~~~~~~~~~~~
+
+.. only:: non_english
+
+   .. hint:: This blending mode is called "Dodge (SAI)" in English.
+
+Similar to :ref:`bm_color_dodge`, but operating on premultiplied colors. Gives a more vibrant or blown-out look with partial opacity.
+
 .. index:: ! Gamma Illumination
 .. _bm_gamma_illumination:
 
@@ -228,25 +240,12 @@ Luminosity/Shine (SAI)
 
    .. hint:: This blending mode is called "Luminosity/Shine (SAI)" in English.
 
-Similar to :ref:`bm_addition`.
-
-Takes the opacity of the new color (combined opacity of the layer, the brush, any used transparency masks, etc.) and multiplies the color by the opacity, then adds to the original/previous color.
-
-.. math::
-
-   c_{new} = c_{above}*{\alpha}_{above} + c_{below}
-
-The result of this operation is the same as combining the new pixels with a fully opaque black layer in a :ref:`bm_normal` mode and then combining the result with the original layer using :ref:`bm_addition` mode. It should be also the same as the results of "Luminosity" blending mode in SAI1 or "Shine" blending mode in SAI2.
-
-
+Similar to :ref:`bm_addition`, but operating on premultiplied colors. Gives a more vibrant or blown-out look with partial opacity.
 
 .. figure:: /images/blending_modes/lighten/Blending_modes_Luminosity_Shine_SAI_Sample_image_with_dots.png
    :align: center
 
    Left: **Normal**. Right: **Luminosity/Shine (SAI)**.
-
-
-
 
 .. _bm_p-norm_a:
 

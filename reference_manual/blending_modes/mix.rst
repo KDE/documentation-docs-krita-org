@@ -34,6 +34,18 @@ Blends the upper layer as half-transparent with the lower. (It adds the two laye
 
    Left: **Normal**. Right: **Allanon**.
 
+.. index:: ! Burn/Dodge (SAI)
+.. _bm_burn_dodge_sai:
+
+Burn/Dodge (SAI)
+~~~~~~~~~~~~~~~~
+
+.. only:: non_english
+
+   .. hint:: This blending mode is called "Burn/Dodge (SAI)" in English.
+
+Similar to :ref:`bm_vivid_light`, but operating on premultiplied colors. Gives a more vibrant or blown-out look with partial opacity.
+
 .. index:: ! Interpolation
 .. _bm_interpolation:
 
@@ -270,6 +282,18 @@ This is like the Inverse Subtract mode but the two terms are scaled up to increa
 Hard Mix mode in the sense that it doesn't choose between a result or another based on a threshold, although in most
 cases the result looks like the normal *Hard Mix (Photoshop)* but with softer edges.
 
+.. index:: ! Hard Mix (SAI)
+.. _bm_hard_mix_sai:
+
+Hard Mix (SAI)
+~~~~~~~~~~~~~~
+
+.. only:: non_english
+
+   .. hint:: This blending mode is called "Hard Mix (SAI)" in English.
+
+Similar to :ref:`bm_hard_mix`, but operating on premultiplied colors. Gives a more vibrant or blown-out look with partial opacity.
+
 .. index:: ! Hard Overlay
 .. _bm_hard_overlay:
 
@@ -445,3 +469,12 @@ Penumbra C with source and destination layer swapped.
    :align: center
 
    Left: **Normal**. Right: **Penumbra D**.
+
+Shade/Shine (SAI)
+~~~~~~~~~~~~~~~~~
+
+.. only:: non_english
+
+   .. hint:: This blending mode is called "Shade/Shine (SAI)" in English.
+
+Similar to :ref:`bm_linear_light`, but operating on premultiplied colors. Gives a more vibrant or blown-out look with partial opacity.
