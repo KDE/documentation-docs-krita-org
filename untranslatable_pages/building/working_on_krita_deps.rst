@@ -252,7 +252,7 @@ Run the build of all the packages:
 .. code:: bash
 
     cd krita-deps-management
-    python -u ../ci-utilities/seed-package-registry.py --platform Linux --seed-file latest/krita-deps.yml --publish-to-cache --missing-only
+    python -u ci-utilities/seed-package-registry.py --platform Linux --seed-file latest/krita-deps.yml --publish-to-cache --missing-only
 
 If some build has failed, fix it and then just rerun this command. Thanks to ``--missing-only`` the script 
 will skip the subprojects that has been successfully built.
