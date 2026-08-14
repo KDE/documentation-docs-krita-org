@@ -76,11 +76,8 @@ On systems providing direct access to the display
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 On all the platforms except native Wayland Krita assumes that it has direct access
-to the screen. In this mode, you can basically need to select three simple options
+to the screen. In this mode, you can basically need to select two simple options
 to set display color management right.
-
-Use System Monitor Profile
-    This option when selected will tell Krita to use the ICC profile selected in your system preferences.
 
 Display Profiles
     There are as many of these as you have displays connected. You can select an ICC profile which Krita will use independent of the monitor profile set in system preferences. The default is ``sRGB built-in``.
