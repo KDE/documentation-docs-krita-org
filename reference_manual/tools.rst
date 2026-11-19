@@ -46,3 +46,15 @@ The contents of the toolbox docker.
    tools/magnetic_select
    tools/zoom
    tools/pan
+
+=====
+Disabling tools
+=====
+
+Unused tools can be hidden from the toolbox docker.
+
+To do so, right click the toolbox docker and select :guilabel:`Customize Disabled Tools` from the menu.
+
+In the dialog select a tool you want to disable, from the left column and press the :guilabel:`>` button. To re enable a disabled tool, select it from the column on the right and press the :guilabel:`<` button.
+
+The tools in the dialog always appear in the exact same order they do in the toolbox.
