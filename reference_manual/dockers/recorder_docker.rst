@@ -55,6 +55,8 @@ Record in Isolate Mode.
    Record when :ref:`layer isolate mode <layer_docker>` is on. As isolate mode hides all the other layers, it can result in a lot of flickering during the resulting time lapse. Only turn this on when you are not in the habit of switching layers often when in isolate mode.
 Record automatically
    Start recording the instant an image is created or loaded. This option is useful for those who want to record each of their drawings.
+Record focused area
+   Instead of recording the timelapse of the entire image, this records only the visible area of the canvas. This mode smoothly animates between zoomed in areas, but it has its limits, so depending on your style of drawing the timelapse may be jumpy.
 
 Finally, there's :guilabel:`Record` and :guilabel:`Export`. The former starts and stops recording. The latter lets you render the current drawing's timelapse.
 
