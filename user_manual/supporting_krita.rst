@@ -25,8 +25,6 @@ You can make regular, repeating donations via `the Krita Development Fund <https
 
 For one-time donations, take a look at `the donation page on krita.org <https://krita.org/en/donations/>`__. You can donate via credit card, PayPal, bank transfer and other regional options.
 
-.. _purchases:
-
 Purchases
 =========
 
@@ -37,7 +35,7 @@ You can buy Krita on various online stores:
 * `Krita on the Microsoft Store <https://www.microsoft.com/en-us/store/p/krita/9n6x57zgrw96>`__
 * `Krita on the App Store for Mac <https://apps.apple.com/us/app/krita/id1594607976?mt=12>`__
 
-If you purchase one these versions, you get auto-updates via the store you purchased it from and get the option to change the splash screen. Steam also gives you some cloud storage. The program itself is the same, there are no actual features locked behind a paywall.
+If you purchase one these versions, you get auto-updates via the store you purchased it from. Steam also gives you some cloud storage. The program itself is the same, there are no features locked behind a paywall.
 
 You can also purchase some resource packs, training materials and more `on the shop page on krita.org <https://krita.org/en/shop/>`__.
 

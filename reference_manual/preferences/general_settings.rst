@@ -314,12 +314,6 @@ Save session when Krita closes
     .. versionadded:: 4.1
 Upon importing Images as Layers, convert to the image color space.
     This makes sure that layers are the same color space as the image, necessary for saving to PSD.
-Splash Screen
-    Lets you choose which image Krita uses on the splash screen when starting. You can only change the splash screen if you purchase Krita from a store like Steam or if you buy one of the supporter packs on Android.
-
-    See :ref:`purchases` and :ref:`android_supporter_packs`.
-
-    .. versionadded:: 5.4
 Undo Stack Size
     This is the number of undo commands Krita remembers. You can set the value to 0 for unlimited undo commands.
 Enable Logging For Bug Reports
