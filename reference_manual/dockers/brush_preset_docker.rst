@@ -21,6 +21,24 @@ This docker allows you to switch the current brush you're using, as well as tagg
 
 Just |mouseleft| on an icon to switch to that brush!
 
+Display modes
+-------------
+
+The way brushes are displayed can be configured. There are three display modes that you can choose between:
+
+Thumbnails
+    This displays just the brush icons.
+Strokes
+    This displays the stroke previews of the brushes.
+Strokes and Thumbnails
+    This displays both the stroke previews and the icons of the brushes. This is the default behaviour.
+
+To change the display mode, click the display settings button (Three line button at the top of the docker) and select the desired mode.
+
+.. image:: /images/dockers/Krita_Brush_Presets_Docker_Display_Settings.png
+
+The size of the icons/previews can also be  changed in the menu, by using the :guilabel:`Icon Size` slider.
+
 Tagging
 -------
 
