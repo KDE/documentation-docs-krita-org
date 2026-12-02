@@ -99,6 +99,20 @@ Then you need to download deps and Krita source tree. These steps are not includ
     # "kde:krita" should be replaced with a link for cloning the repository,
     # such as "git@invent.kde.org:graphics/krita.git".
 
+Enable ignoring of the codestyle commits in git-blame in Krita repository:
+
+.. code:: bash
+
+    cd ./persistent/krita
+    git config blame.ignoreRevsFile .git-blame-ignore-revs
+
+If you have Git 2.53.0 or newer, instead of enabling that in the repository
+locally, you can enable this option globally:
+
+.. code:: bash
+
+    git config --global blame.ignoreRevsFile ':(optional).git-blame-ignore-revs'
+
 
 Downloading prebuilt Krita dependencies
 ---------------------------------------
