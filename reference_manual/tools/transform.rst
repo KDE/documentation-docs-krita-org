@@ -33,13 +33,15 @@ Free transform
 --------------
 
 This allows you to do basic rotation, resizing, flipping, and even perspective skewing if you hold the :kbd:`Ctrl` key. Holding the :kbd:`Shift` key will maintain your aspect ratio throughout the transform.
-When you move the center pivot point, pressing :kbd:`Alt` will allow you to limit it to the transformation bounds.
+When you move the center pivot point, pressing :kbd:`Alt` will allow you to limit it to the transformation bounds. When pressing :kbd:`Alt` while resizing, the clip will be resized relative to selected the pivot point. You can invert this behavior by setting the :guilabel:`Mouse actions scale around the pivot point` checkbox.
 
 .. figure:: /images/tools/Krita_transforms_free.png 
 
    Free transform in action. 
 
-If you look at the bottom, there are quick buttons for flipping horizontally, vertically and rotating 90 degrees left and right. Furthermore, the button to the left of the anchor point widget allows you to choose whether to always transform using the anchor point, or not.
+If you look at the bottom, there are quick buttons for flipping horizontally, vertically and rotating 90 degrees left and right.
+
+All transformations in the tool are performed relative to the pivot point, except of the scaling with mouse actions. To force mouse actions to scale around the pivot point, you should either hold :kbd:`Alt` during the action or set :guilabel:`Mouse actions scale around the pivot point` checkbox.
 
 `Video of how to use the anchor point for resizing. <https://www.youtube.com/watch?v=grzccBVd0O8>`_
 
