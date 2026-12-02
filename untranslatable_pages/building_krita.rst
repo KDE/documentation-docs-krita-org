@@ -172,6 +172,20 @@ Then get the source code of Krita:
     cd /d C:\krita-dev
     git clone https://invent.kde.org/graphics/krita.git
     
+Enable ignoring of the codestyle commits in git-blame in Krita repository:
+
+.. code:: batch
+
+    cd .\krita
+    git config blame.ignoreRevsFile .git-blame-ignore-revs
+
+If you have Git 2.53.0 or newer, instead of enabling that in the repository
+locally, you can enable this option globally:
+
+.. code:: batch
+
+    git config --global blame.ignoreRevsFile ':(optional).git-blame-ignore-revs'
+
 .. attention::
     If you build Krita with ASAN, make sure you don't use prebuilt deps, or at least manually rebuild Qt with
     ASAN support as well (``-DQT_ENABLE_ASAN=ON``). There is a `know issue in LLVM's linker <https://github.com/llvm/llvm-project/issues/61685>`_,
@@ -302,6 +316,21 @@ on CI. If you have these tools installed separately, then you can skip this step
     cd $BUILDROOT
     python3 $BUILDROOT/krita/krita-deps-management/tools/download-macos-tools.py
     source $BUILDROOT/_krita-tools/activate
+
+Enable ignoring of the codestyle commits in git-blame in Krita repository:
+
+.. code:: bash
+
+    cd $BUILDROOT/krita
+    git config blame.ignoreRevsFile .git-blame-ignore-revs
+
+If you have Git 2.53.0 or newer, instead of enabling that in the repository
+locally, you can enable this option globally:
+
+.. code:: bash
+
+    git config --global blame.ignoreRevsFile ':(optional).git-blame-ignore-revs'
+
 
 Fetching prebuilt dependencies
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
