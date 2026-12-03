@@ -120,3 +120,69 @@ Transparency Behavior
 
        From left to right: the original image; the expanded image with expanded alpha channel; the expanded image preserving the alpha channel (note that it looks like the original one, although the color components were actually propagated into the transparent areas); image demonstrating the behavior of the previous example by applying a levels filter that makes the transparent areas semi-opaque to clearly see how the colors were truly propagated.
 
+.. _filter_tone_gamut_map:
+
+Tone/Gamut Map
+--------------
+
+.. versionadded:: 6.1
+
+The Tone/Gamut map filter is meant to prepare HDR images for SDR output. It combines both a :guilabel:`Tone Map` filter and a :guilabel:`Gamut Map` filter. Because an HDR image is much brighter than an SDR image, a tone map filter is used to compress the tones into the SDR range. Often, a HDR image is also much more colorful than an SDR image, so much so that it causes hue distortions. The gamut map filter is used to push the HDR colors into the SDR range by reducing the colorfulness while keeping the hue constant.
+
+.. figure:: /images/filters/tone_mapping_no_tone_map.png
+   :align: center
+   
+   An HDR image converted to SDR without tone or gamut mapping, with colors that are out of range being clipped. Because the HDR colors are much brighter than SDR output can handle, values like RGB(0.5, 4.0, 8.0) get clipped to RGB(0.5, 1.0, 1.0), where to the proportions between the different channels change so much, that the hue shifts. This is the problem this filter tackles.
+
+The gamut map filter can also be used to push wide gamut colors into the range of a smaller space. However, the most common use case of these, the conversion of sRGB to a smaller CMYK space rarely has hue distortions, and the built-in LUT of a CMYK profile is more than sufficient.
+
+The gamut map filter uses :guilabel:`Relative Colorimetric` intent with :guilabel:`Blackpoint Compensation`. Once a Tone/Gamut map filter has been applied, the image needs to be converted to the target space with these same options. This filter cannot be used as a filter layer.
+
+.. figure:: /images/filters/tone-gamutmap-piecewise-filmic.png
+   :align: center
+   
+   The above image, now tone mapped with a :guilabel:`Piecewise Filmic` curve, and gamut mapped to sRGB. The tone mapping pushes the bright colors into range, while the gamut mapping moves the colorful colors into range by desaturating them while maintaining the hue. The result is slightly darker than the original, but the contrast is like how the image looks on an HDR screen, and there's no more hue shift towards cyan.
+
+.. note::
+
+    While gamut mapping will move colors into gamut, it only pushes them just onto the boundary of the gamut. This means that when used with soft proofing, and in particular out-of-gamut warnings, the warnings will not fade away despite using the filter.
+
+Model
+    The model in which the tone and gamut mapping takes place. The different models will give different results while gamut mapping. In particular the look of blue hues will differ between the following models.
+    
+    LAB
+        Uses the LAB colorspace to do both tone and gamut mapping in. LAB is known for its blues skewing slightly purple, and this will reflect in the gamut mapping.
+    XYZ (ICtCp)
+        Uses xyY to do the tone mapping, and ICtCp with 203 nits reference white to do the gamut mapping.
+    XYZ (OkLAB)
+        Uses xyY to do the tone mapping and OkLAB to do the gamut mapping.
+Tone Map
+    This maps HDR images to SDR range. While it can work with PQ-encoded integer images, it is recommended to convert to linear floating point.
+    
+    Reinhard
+        Applies the extended Reinhard tone mapping curve. :guilabel:`Max white` represents the maximum white of the image that will get mapped to 1.0.
+    Piecewise Filmic
+        Applies a more configurable filmic curve, based on Hable's piecewise filmic curve. A filmic curve is a curve that mimics the qualities of film stock, which, when mapped against linear light, has a flattened S-shape. The top of such a curve is called the "Shoulder" and the bottom the "Toe".
+        
+        Toe Strength
+            The sharpness of the toe fall-off. 0.0 makes it linear, while 1.0 produces a sharp angle.
+        Toe Length
+            How much of the dynamic range is in the toe. 0.0 means none, while 1.0 is half the curve.
+        Shoulder Strength
+            Curvature of the shoulder. 1.0 is linear.
+        Shoulder Length
+            Determines the maximum white in stops, meaning that it scales to the power of 2.
+        Shoulder Angle.
+            Angle of the shoulder, determines the smoothness of the shift to full white.
+Gamut Map
+    This maps wide gamut colors into the target color space by reducing the chroma, while keeping the hue constant.
+    
+    Target Gamut
+        The color profile to which to tone map.
+    Method
+        The gamut mapping method to use. For grayscale profiles, this isn't used at all, instead the chroma is reduced completely.
+        
+        Minimum Delta E
+            Uses a binary search algorithm to find the closest color (determined by the delta E algorithm) in gamut, while reducing the chroma.
+        Use Chroma-Lightness Cusp map
+            This builds a map of the most chromatic colors and their lightness at a given hue. Slighty less precise than Minimum Delta E, but also faster. This method only works with CMYK and RGB target models, and will fall back on Minimum Delta E for unsupported models.
