@@ -23,5 +23,32 @@ PNG is a :ref:`lossless <lossless_compression>` file format, which means that it
 Like :ref:`file_gif`, PNG can support indexed color and, from the Third Edition, PNG supports animation. Unlike :ref:`file_gif`, this supports full alpha transparency and is not limited to 256 colors. Animated PNG is supported in all major browsers.
 
 
-.. versionadded:: 4.2
-    Since 4.2 we support saving HDR to PNG as according to the `W3C PQ HDR PNG standard <https://www.w3.org/TR/png-hdr-pq/>`_. To save as such files, toggle :guilabel:`Save as HDR image (Rec. 2020 PQ)`, which will convert your image to the Rec 2020 PQ color space and then save it as a special HDR PNG.
+Save as Indexed PNG, if possible.
+    Save the image as an indexed PNG instead of a full-color PNG. Can only work on images with few enough colors.
+Interlacing
+    Enable interlacing. This will affect how the image looks when it's partially loaded over the internet.
+Force Convert to sRGB
+    Convert to sRGB before exporting.
+Save Color Space Information
+    Whether to save any colorspace information at all. With this option unchecked, Krita will not store ICC profiles, CICP information nor the extra PNG chroma and gamma chunks.
+    
+    .. versionchanged:: 6.1
+    
+        Previous versions would always save color information, with the exception of sRGB. This toggle replaces :guilabel:`Embed sRGB profile`.
+    
+    Save CICP if possible
+        Whether to save CICP values instead of an ICC profile. Required for HDR.
+    Convert floating point
+        How to convert a linear floating point HDR image to png. This will also save a CICP chunk.
+    Save Extra Color Chunks
+        Whether to save the sRGB, Gamma and Chroma chunks into the PNG file.
+Store alpha channel (transparency)
+    Whether to save with transparency.
+Store metadata
+    This stores description data in the description chunks.
+Sign with Author Data
+    Saves authoring data in the author chunks.
+Force Convert to 8 bits/channel
+    PNG can be saved as either 16bit or 8bit. Krita will guess which one you wanted based on the bit depth of the original image.
+Transparent Color
+    The color used to fill in transparent pixels when :guilabel:`Store alpha channel (transparency)` is disabled.
