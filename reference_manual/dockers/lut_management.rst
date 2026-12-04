@@ -33,9 +33,9 @@ Configuration
 Input Color Space
     What the color space of the image is. Usually sRGB or Linear.
 Display Device
-    The type of device you are using to view the colors. Typically sRGB for computer screens.
+    The type of device you are using to view the colors. Typically sRGB for computer screens, but when Krita is running with HDR, it needs to be rec. 2100 with perceptual quantizer.
 View
-    --
+    The view transform to select. These are unique per display device.
 Components
     Allows you to study a single channel of your image with LUT.
 Exposure
@@ -47,3 +47,5 @@ Lock color
     Locks the color to make sure it doesn't shift when changing exposure. May not be desired.
 Set white and black points
     This allows you to set the maximum and minimum brightness of the image, which'll adjust the exposure and gamma automatically to this.
+Bake...
+    This takes the current configuration and applies it to a copy of the image. A message will pop up whether to keep the new image current canvas display profile or to convert back to the image colorspace. This latter conversion is not done via OCIO, but via Krita's internal ICC color management system. With the former, the image will need to be manually set to use the correct OCIO configuration. This baking can be used to prepare images for SDR output, for an alternative approach, check out the :ref:`filter_tone_gamut_map` filter.

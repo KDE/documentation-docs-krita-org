@@ -19,7 +19,9 @@ A Histogram is a chart that shows how much of a specific channel value is used i
 
 .. image:: /images/dockers/Histogram_docker.png
 
-The histogram docker was already available via :menuselection:`Layers --> Histogram`, but it's now a proper docker.
+.. versionchanged:: 6.1
+
+    :guilabel:`Toggle Logarithmic Histogram` will make the histogram display in logarithmic scale.
 
 External Links:
 

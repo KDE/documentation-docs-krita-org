@@ -195,6 +195,8 @@ Color space preferred by the operating system
     This data can show if your compositor currently works in HDR mode. Check
     the value of ``Color Space->Luminance``. If ``maxLuminance`` is higher than
     ``referenceLuminance``, then your compositor has HDR mode enabled.
+    
+    The xy gamut diagram at the left will display the current preferred colorspace. You can switch this to :guilabel:`Current Display` to show the known colorspace of the display the preferences window is currently on.
 
 .. _color_management_settings_softproofing:
 
